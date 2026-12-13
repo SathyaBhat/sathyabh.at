@@ -1,0 +1,132 @@
+/* Homepage sections (partials/home-section.hbs) */
+.home-section {
+    margin-top: max(6.4vmin, 48px);
+}
+
+.home-section:first-child {
+    margin-top: max(4.8vmin, 36px);
+}
+
+.home-section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--ghost-accent-color);
+}
+
+.home-section-title {
+    margin: 0;
+    font-size: 2.8rem;
+    font-weight: 800;
+}
+
+.home-section-more {
+    flex-shrink: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--ghost-accent-color);
+}
+
+.home-section .post-feed {
+    padding-top: max(3.2vmin, 28px);
+}
+
+/* Archives page (custom-archives.hbs, partials/archive-year.hbs) */
+.archive-page {
+    padding-bottom: max(8vmin, 64px);
+}
+
+/* Use the theme's wide column so two columns of posts have room; keep the title aligned with it */
+.archive-years > div,
+.archive-page .article-header > *,
+.archive-page .gh-content > * {
+    grid-column: wide-start / wide-end;
+}
+
+.archive-year {
+    margin-top: max(4.8vmin, 36px);
+}
+
+.archive-year-heading {
+    margin: 0 0 16px;
+    padding-bottom: 8px;
+    font-size: 2.6rem;
+    font-weight: 800;
+    border-bottom: 2px solid var(--ghost-accent-color);
+}
+
+.archive-year-count {
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--color-secondary-text);
+}
+
+.archive-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 48px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.archive-list li.archive-item {
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    line-height: 1.4;
+}
+
+.archive-item time {
+    flex-shrink: 0;
+    width: 56px;
+    padding-top: 2px;
+    font-size: 1.4rem;
+    color: var(--color-secondary-text);
+    font-variant-numeric: tabular-nums;
+}
+
+.archive-item-body {
+    min-width: 0;
+}
+
+.archive-item-title {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--color-darkgrey);
+}
+
+.archive-item-title:hover {
+    color: var(--ghost-accent-color);
+}
+
+.archive-item-excerpt {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 4px 0 0;
+    font-size: 1.5rem;
+    line-height: 1.5;
+    color: var(--color-secondary-text);
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+@media (max-width: 767px) {
+    .archive-list {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+}
+
+html.dark-mode .archive-item-title {
+    color: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+    html.auto-color .archive-item-title {
+        color: #fff;
+    }
+}

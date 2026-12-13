@@ -1,0 +1,50 @@
+{{!< default}}
+{{!-- Archives page template. Create a page in Ghost Admin and choose "Archives" as its template.
+Years are listed explicitly because Handlebars can't loop over numbers. Years with no posts render nothing;
+add a line when 2031 arrives. --}}
+
+<main id="site-main" class="site-main">
+<article class="article archive-page">
+
+    {{#post}}
+    <header class="article-header gh-canvas">
+        <h1 class="article-title">{{title}}</h1>
+    </header>
+    {{#if content}}
+    <section class="gh-content gh-canvas">
+        {{content}}
+    </section>
+    {{/if}}
+    {{/post}}
+
+    <section class="gh-canvas archive-years">
+        <div>
+        {{> "archive-year" year="2030" from="2030-01-01" to="2031-01-01"}}
+        {{> "archive-year" year="2029" from="2029-01-01" to="2030-01-01"}}
+        {{> "archive-year" year="2028" from="2028-01-01" to="2029-01-01"}}
+        {{> "archive-year" year="2027" from="2027-01-01" to="2028-01-01"}}
+        {{> "archive-year" year="2026" from="2026-01-01" to="2027-01-01"}}
+        {{> "archive-year" year="2025" from="2025-01-01" to="2026-01-01"}}
+        {{> "archive-year" year="2024" from="2024-01-01" to="2025-01-01"}}
+        {{> "archive-year" year="2023" from="2023-01-01" to="2024-01-01"}}
+        {{> "archive-year" year="2022" from="2022-01-01" to="2023-01-01"}}
+        {{> "archive-year" year="2021" from="2021-01-01" to="2022-01-01"}}
+        {{> "archive-year" year="2020" from="2020-01-01" to="2021-01-01"}}
+        {{> "archive-year" year="2019" from="2019-01-01" to="2020-01-01"}}
+        {{> "archive-year" year="2018" from="2018-01-01" to="2019-01-01"}}
+        {{> "archive-year" year="2017" from="2017-01-01" to="2018-01-01"}}
+        {{> "archive-year" year="2016" from="2016-01-01" to="2017-01-01"}}
+        {{> "archive-year" year="2015" from="2015-01-01" to="2016-01-01"}}
+        {{> "archive-year" year="2014" from="2014-01-01" to="2015-01-01"}}
+        {{> "archive-year" year="2013" from="2013-01-01" to="2014-01-01"}}
+        {{> "archive-year" year="2012" from="2012-01-01" to="2013-01-01"}}
+        {{> "archive-year" year="2011" from="2011-01-01" to="2012-01-01"}}
+        {{> "archive-year" year="2010" from="2010-01-01" to="2011-01-01"}}
+        {{> "archive-year" year="2009" from="2009-01-01" to="2010-01-01"}}
+        {{> "archive-year" year="2008" from="2008-01-01" to="2009-01-01"}}
+        {{> "archive-year" year="2007" from="2007-01-01" to="2008-01-01"}}
+        </div>
+    </section>
+
+</article>
+</main>

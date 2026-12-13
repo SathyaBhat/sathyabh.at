@@ -1,0 +1,19 @@
+{{!-- Homepage section: a titled feed of posts matching a filter.
+Params: title, filter (NQL), limit, link (optional "See all" URL) --}}
+{{#get "posts" filter=filter limit=limit include="tags,authors"}}
+    {{#if posts}}
+        <section class="home-section">
+            <header class="home-section-header">
+                <h2 class="home-section-title">{{../title}}</h2>
+                {{#if ../link}}
+                    <a class="home-section-more" href="{{../link}}">See all &rarr;</a>
+                {{/if}}
+            </header>
+            <div class="post-feed">
+                {{#foreach posts}}
+                    {{> "post-card"}}
+                {{/foreach}}
+            </div>
+        </section>
+    {{/if}}
+{{/get}}

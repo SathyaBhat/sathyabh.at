@@ -1,0 +1,22 @@
+{{!-- Archives: one year's posts. Params: year, from (YYYY-01-01), to (next year's YYYY-01-01).
+Ghost 6 caps {{#get}} at 100 posts, so each year is its own query. --}}
+{{#get "posts" filter=(concat "published_at:>='" from "'+published_at:<'" to "'") limit="100" fields="title,url,published_at,excerpt,custom_excerpt" order="published_at desc"}}
+    {{#if posts}}
+        <section class="archive-year" id="y{{../year}}">
+            <h2 class="archive-year-heading">{{../year}} <span class="archive-year-count">({{pagination.total}})</span></h2>
+            <ul class="archive-list">
+                {{#foreach posts}}
+                    <li class="archive-item">
+                        <time datetime="{{date published_at format="YYYY-MM-DD"}}">{{date published_at format="MMM D"}}</time>
+                        <div class="archive-item-body">
+                            <a class="archive-item-title" href="{{url}}">{{title}}</a>
+                            {{#if excerpt}}
+                                <p class="archive-item-excerpt">{{excerpt words="30"}}</p>
+                            {{/if}}
+                        </div>
+                    </li>
+                {{/foreach}}
+            </ul>
+        </section>
+    {{/if}}
+{{/get}}
