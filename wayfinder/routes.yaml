@@ -1,0 +1,14 @@
+routes:
+  /everything-else/:
+    controller: channel
+    filter: tag:-weekly-notes+tag:-travelogue+tag:-workout
+    template: everything-else
+
+collections:
+  /:
+    permalink: /{slug}/
+    template: index
+
+taxonomies:
+  tag: /tag/{slug}/
+  author: /author/{slug}/

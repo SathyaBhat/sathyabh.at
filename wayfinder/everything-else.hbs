@@ -1,0 +1,33 @@
+{{!< default}}
+{{!-- Template for the /everything-else/ channel defined in routes.yaml:
+posts that aren't tagged weekly-notes, travelogue or workout. --}}
+
+<main id="site-main" class="site-main outer">
+<div class="inner posts">
+    <div class="post-feed">
+
+        <section class="post-card post-card-large no-image">
+            <div class="post-card-content">
+            <div class="post-card-content-link">
+                <header class="post-card-header">
+                    <h1 class="post-card-title">Everything Else</h1>
+                </header>
+                <div class="post-card-excerpt">
+                    Posts that aren't weekly notes, travelogues or workout logs.
+                    {{plural pagination.total empty="" singular="1 post." plural="% posts."}}
+                </div>
+            </div>
+            </div>
+        </section>
+
+        {{#foreach posts}}
+            {{!-- The tag below includes the markup for each post - partials/post-card.hbs --}}
+            {{> "post-card"}}
+        {{/foreach}}
+
+    </div>
+
+    {{pagination}}
+
+</div>
+</main>

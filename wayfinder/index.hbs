@@ -50,7 +50,7 @@ into the {body} of the default.hbs template --}}
         <script>document.documentElement.classList.add('no-infinite-scroll');</script>
         {{> "home-section" title="Weekly Notes" filter="tag:weekly-notes" limit="3" link="/tag/weekly-notes/"}}
         {{> "home-section" title="Travelogues" filter="tag:travelogue" limit="3" link="/tag/travelogue/"}}
-        {{> "home-section" title="Everything Else" filter="tag:-weekly-notes+tag:-travelogue+tag:-workout" limit="6" link="/archives/"}}
+        {{> "home-section" title="Everything Else" filter="tag:-weekly-notes+tag:-travelogue+tag:-workout" limit="6" link="/everything-else/"}}
         {{> "home-section" title="Activities" filter="tag:workout" limit="3" link="/tag/workout/"}}
     {{else}}
         <div class="post-feed">
