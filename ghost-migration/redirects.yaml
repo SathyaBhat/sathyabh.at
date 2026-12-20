@@ -1,7 +1,7 @@
 301:
-  /index.xml: /rss
-  /nas: /asustor-lockerstor4-as6604t
-  /setup: /hellforge-down-under
+  ^\/index\.xml: /rss
+  ^\/nas: /asustor-lockerstor4-as6604t
+  ^\/setup: /hellforge-down-under
   ^\/tags\/(.*): /tag/$1
   ^\/series\/(.*): /tag/$1
   ^\/categories\/(.*): /tag/$1
